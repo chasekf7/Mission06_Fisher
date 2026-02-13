@@ -1,0 +1,91 @@
+@model Mission06_Fisher.Models.MovieViewModel
+
+@{
+    ViewData["Title"] = "Add a Movie";
+}
+
+<h1>Add a Movie to the Collection</h1>
+<hr />
+
+<div class="row">
+    <div class="col-md-6">
+        <form asp-action="Add" method="post">
+            @Html.AntiForgeryToken()
+
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+            <!-- Title (required) -->
+            <div class="form-group mb-3">
+                <label asp-for="Movie.Title" class="form-label fw-semibold"></label>
+                <input asp-for="Movie.Title" class="form-control" placeholder="Enter movie title" />
+                <span asp-validation-for="Movie.Title" class="text-danger"></span>
+            </div>
+
+            <!-- Year (required) -->
+            <div class="form-group mb-3">
+                <label asp-for="Movie.Year" class="form-label fw-semibold"></label>
+                <input asp-for="Movie.Year" class="form-control" placeholder="e.g. 2023 or 2001-2002" />
+                <span asp-validation-for="Movie.Year" class="text-danger"></span>
+            </div>
+
+            <!-- Director (required) -->
+            <div class="form-group mb-3">
+                <label asp-for="Movie.Director" class="form-label fw-semibold"></label>
+                <input asp-for="Movie.Director" class="form-control" placeholder="Enter director name(s)" />
+                <span asp-validation-for="Movie.Director" class="text-danger"></span>
+            </div>
+
+            <!-- Category (required) - normalized FK -->
+            <div class="form-group mb-3">
+                <label asp-for="Movie.CategoryId" class="form-label fw-semibold">Category</label>
+                <select asp-for="Movie.CategoryId" asp-items="Model.Categories" class="form-select">
+                    <option value="">-- Select a Category --</option>
+                </select>
+                <span asp-validation-for="Movie.CategoryId" class="text-danger"></span>
+            </div>
+
+            <!-- Rating (required) - dropdown: G, PG, PG-13, R -->
+            <div class="form-group mb-3">
+                <label asp-for="Movie.Rating" class="form-label fw-semibold"></label>
+                <select asp-for="Movie.Rating" asp-items="Model.Ratings" class="form-select">
+                    <option value="">-- Select a Rating --</option>
+                </select>
+                <span asp-validation-for="Movie.Rating" class="text-danger"></span>
+            </div>
+
+            <!-- Edited (optional) - yes/no checkbox -->
+            <div class="form-group mb-3">
+                <label class="form-label fw-semibold">Edited</label>
+                <div class="form-check">
+                    <input asp-for="Movie.Edited" class="form-check-input" type="checkbox" value="true" />
+                    <label asp-for="Movie.Edited" class="form-check-label">Yes, this is an edited version</label>
+                </div>
+            </div>
+
+            <!-- Lent To (optional) -->
+            <div class="form-group mb-3">
+                <label asp-for="Movie.LentTo" class="form-label fw-semibold"></label>
+                <input asp-for="Movie.LentTo" class="form-control" placeholder="Who has this movie? (optional)" />
+                <span asp-validation-for="Movie.LentTo" class="text-danger"></span>
+            </div>
+
+            <!-- Notes (optional, max 25 characters) -->
+            <div class="form-group mb-3">
+                <label asp-for="Movie.Notes" class="form-label fw-semibold"></label>
+                <input asp-for="Movie.Notes" class="form-control" maxlength="25"
+                       placeholder="Short note, max 25 characters (optional)" />
+                <span asp-validation-for="Movie.Notes" class="text-danger"></span>
+                <small class="form-text text-muted">Maximum 25 characters.</small>
+            </div>
+
+            <div class="form-group mt-4">
+                <input type="submit" value="Add Movie" class="btn btn-primary" />
+                <a asp-controller="Home" asp-action="Index" class="btn btn-secondary ms-2">Cancel</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

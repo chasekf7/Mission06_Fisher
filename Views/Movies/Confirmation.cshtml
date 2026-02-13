@@ -1,0 +1,46 @@
+@model Mission06_Fisher.Models.Movie
+
+@{
+    ViewData["Title"] = "Movie Added";
+}
+
+<div class="text-center mt-5">
+    <h2 class="text-success">Movie Successfully Added!</h2>
+    <hr />
+    <dl class="row justify-content-center" style="max-width: 500px; margin: auto;">
+        <dt class="col-sm-4">Title</dt>
+        <dd class="col-sm-8">@Model.Title</dd>
+
+        <dt class="col-sm-4">Year</dt>
+        <dd class="col-sm-8">@Model.Year</dd>
+
+        <dt class="col-sm-4">Director</dt>
+        <dd class="col-sm-8">@Model.Director</dd>
+
+        <dt class="col-sm-4">Category</dt>
+        <dd class="col-sm-8">@Model.Category?.CategoryName</dd>
+
+        <dt class="col-sm-4">Rating</dt>
+        <dd class="col-sm-8">@Model.Rating</dd>
+
+        <dt class="col-sm-4">Edited</dt>
+        <dd class="col-sm-8">@(Model.Edited == true ? "Yes" : "No")</dd>
+
+        @if (!string.IsNullOrWhiteSpace(Model.LentTo))
+        {
+            <dt class="col-sm-4">Lent To</dt>
+            <dd class="col-sm-8">@Model.LentTo</dd>
+        }
+
+        @if (!string.IsNullOrWhiteSpace(Model.Notes))
+        {
+            <dt class="col-sm-4">Notes</dt>
+            <dd class="col-sm-8">@Model.Notes</dd>
+        }
+    </dl>
+
+    <div class="mt-4">
+        <a asp-controller="Movies" asp-action="Add" class="btn btn-primary">Add Another Movie</a>
+        <a asp-controller="Home" asp-action="Index" class="btn btn-secondary ms-2">Home</a>
+    </div>
+</div>
